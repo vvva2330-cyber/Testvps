@@ -1,0 +1,1091 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Операция «Синий шум» — клинический квест по врождённым порокам сердца</title>
+<meta name="description" content="Интерактивная финальная практика по клиническим рекомендациям по ВПС (ТФ, ТМА, коарктация аорты, ОАП, ДМПП, ДМЖП, стенозы аорты и лёгочной артерии): 6 клинических станций, 28 минут по пару, до 100 баллов с бонусами.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Операция «Синий шум» — клинический квест по врождённым порокам сердца">
+<meta property="og:description" content="6 станций за 30 минут: шумы и цианоз, транспозиция против тетрады Фалло, каскад ТФ, алпростадил и атриосептостомия, ГЗФАП и коарктация у новорождённого, показания к закрытию ДМПП.">
+<meta name="theme-color" content="#1B7A6B">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231B7A6B'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial,sans-serif' font-weight='800' font-size='25' fill='%23FFFFFF'%3EVPS%3C/text%3E%3Ccircle cx='51' cy='14' r='5' fill='%23C05A2E'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --teal:#1B7A6B; --teal-dark:#12594E; --teal-soft:#E4F2EF;
+  --terra:#C05A2E; --terra-soft:#F9EAE3;
+  --ink:#1E2A28; --ink-2:#54605E; --line:#E3E9E7;
+  --bg:#FFFFFF; --card:#FFFFFF; --ok:#1E7B44; --bad:#B3372B;
+  --radius:14px; --shadow:0 2px 10px rgba(30,42,40,.08),0 12px 32px rgba(30,42,40,.06);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font:16px/1.6 "Manrope",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:"Montserrat","Manrope",ui-sans-serif,system-ui,sans-serif;line-height:1.2;text-wrap:balance}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--teal);outline-offset:2px;border-radius:6px}
+.wrap{max-width:880px;margin:0 auto;padding:0 18px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* ===== Top bar ===== */
+.topbar{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.topbar-in{display:flex;align-items:center;gap:14px;padding:10px 0;flex-wrap:wrap}
+.brand{font-family:"Montserrat","Manrope",ui-sans-serif,system-ui,sans-serif;font-weight:800;font-size:15px;color:var(--teal-dark);letter-spacing:.02em;white-space:nowrap}
+.brand span{color:var(--terra)}
+.timer{margin-left:auto;font-variant-numeric:tabular-nums;font-weight:800;font-size:17px;background:var(--teal-soft);color:var(--teal-dark);padding:6px 14px;border-radius:999px;min-width:86px;text-align:center}
+.timer.warn{background:var(--terra-soft);color:var(--terra)}
+.score-pill{font-weight:700;font-size:14px;color:var(--ink-2)}
+.score-pill b{color:var(--ink)}
+.progress{flex-basis:100%;height:6px;background:var(--line);border-radius:999px;overflow:hidden}
+.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--teal),var(--terra));border-radius:999px;transition:width .4s ease}
+.reminder{display:none;margin:10px auto 0;max-width:880px;background:var(--terra-soft);border:1px solid #EFC9B6;color:var(--terra);border-radius:var(--radius);padding:10px 16px;font-weight:600}
+.reminder.show{display:block}
+
+/* ===== Layout / cards ===== */
+main{padding:26px 0 60px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:26px}
+@media(max-width:560px){.card{padding:18px}}
+.eyebrow{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--terra);margin-bottom:8px}
+h1{font-size:clamp(26px,5vw,38px);margin-bottom:12px}
+h2{font-size:clamp(21px,4vw,27px);margin-bottom:10px}
+.lead{color:var(--ink-2);font-size:16.5px;max-width:68ch}
+.case-box{margin:14px 0;background:#F6FAF9;border:1px solid #D4E6E2;border-left:4px solid var(--teal);border-radius:10px;padding:13px 16px;font-size:15px;color:var(--ink)}
+.case-box b{color:var(--teal-dark)}
+.station-meta{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 18px}
+.tag{font-size:13px;font-weight:700;background:var(--teal-soft);color:var(--teal-dark);border-radius:999px;padding:4px 12px}
+.tag.terra{background:var(--terra-soft);color:var(--terra)}
+.rule-list{margin:14px 0 0;padding-left:0;list-style:none}
+.rule-list li{padding:8px 0 8px 30px;position:relative;border-bottom:1px dashed var(--line)}
+.rule-list li:last-child{border-bottom:0}
+.rule-list li::before{content:"";position:absolute;left:4px;top:15px;width:9px;height:9px;border-radius:50%;background:var(--teal)}
+.rule-list li b{color:var(--teal-dark)}
+
+/* ===== Buttons ===== */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:12px 26px;border-radius:12px;border:0;font-weight:800;font-size:16px;background:var(--teal);color:#fff;transition:transform .12s ease,background .12s ease}
+.btn:hover{background:var(--teal-dark)}
+.btn:active{transform:scale(.98)}
+.btn.terra{background:var(--terra)}
+.btn.terra:hover{background:#A84B24}
+.btn.ghost{background:#fff;color:var(--teal-dark);border:2px solid var(--teal)}
+.btn.ghost:hover{background:var(--teal-soft)}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.btn.small{min-height:40px;padding:8px 16px;font-size:14px;border-radius:10px}
+.btn-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}
+.hint-btn{background:none;border:none;color:var(--terra);font-weight:700;font-size:14px;text-decoration:underline dotted;padding:8px 4px;min-height:44px}
+.hint-box{display:none;margin-top:12px;background:var(--terra-soft);border-left:4px solid var(--terra);border-radius:8px;padding:12px 16px;font-size:15px}
+.hint-box.show{display:block}
+
+/* ===== Inputs ===== */
+.field{margin:14px 0}
+.field label{display:block;font-weight:700;margin-bottom:6px}
+.field input[type=text],.field textarea,.field select{width:100%;font:inherit;padding:12px 14px;border:2px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--teal);outline:none}
+.field .note{font-size:13px;color:var(--ink-2);margin-top:4px}
+.field .err{color:var(--bad);font-weight:600}
+
+/* ===== Quiz / options ===== */
+.opt{display:flex;align-items:flex-start;gap:12px;width:100%;text-align:left;background:#fff;border:2px solid var(--line);border-radius:12px;padding:14px 16px;margin:10px 0;font-size:15.5px;min-height:52px;transition:border-color .12s,background .12s}
+.opt:hover{border-color:var(--teal)}
+.opt .k{flex:0 0 28px;height:28px;border-radius:50%;background:var(--teal-soft);color:var(--teal-dark);font-weight:800;display:flex;align-items:center;justify-content:center;font-size:14px}
+.opt.correct{border-color:var(--ok);background:#EAF6EE}
+.opt.correct .k{background:var(--ok);color:#fff}
+.opt.wrong{border-color:var(--bad);background:#FBEEEC}
+.opt.wrong .k{background:var(--bad);color:#fff}
+.opt:disabled{cursor:default;opacity:.9}
+.feedback{display:none;margin-top:14px;border-radius:12px;padding:14px 18px;font-size:15px}
+.feedback.show{display:block}
+.feedback.ok{background:#EAF6EE;border:1px solid #BFE3CB;color:#14532D}
+.feedback.bad{background:#FBEEEC;border:1px solid #F0CFC9;color:#7A271A}
+.feedback.info{background:var(--teal-soft);border:1px solid #BFDED7;color:var(--teal-dark)}
+
+/* ===== Builder (S2) ===== */
+.bank{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.chip{background:#fff;border:2px solid var(--line);border-radius:10px;padding:9px 14px;font-size:14px;min-height:44px;text-align:left;transition:border-color .12s}
+.chip:hover{border-color:var(--teal)}
+.chip.used{opacity:.35;pointer-events:none}
+.assemble{min-height:120px;border:2px dashed var(--teal);border-radius:12px;padding:12px;background:var(--teal-soft)}
+.assemble .chip{display:block;width:100%;margin:6px 0;background:#fff}
+.assemble .empty{color:var(--ink-2);font-size:14px;padding:6px}
+.seq-num{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;background:var(--teal);color:#fff;font-weight:800;font-size:12px;margin-right:8px}
+
+/* ===== Slots (S3) ===== */
+.frag{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:#fff;border:2px solid var(--line);border-radius:12px;padding:12px 14px;margin:8px 0;font-size:15px;min-height:52px}
+.frag:hover{border-color:var(--teal)}
+.frag .k{flex:0 0 26px;height:26px;border-radius:8px;background:var(--teal-soft);color:var(--teal-dark);font-weight:800;display:flex;align-items:center;justify-content:center;font-size:13px}
+.frag.used{opacity:.35;pointer-events:none}
+.slots{margin:14px 0}
+.slot{display:flex;gap:10px;align-items:center;border:2px dashed var(--line);border-radius:12px;padding:10px 12px;margin:8px 0;min-height:56px;cursor:pointer}
+.slot .lbl{flex:0 0 124px;font-weight:800;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--terra)}
+.slot.filled{border-style:solid;border-color:var(--teal);background:var(--teal-soft)}
+.scheme{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0;font-size:13px;font-weight:700}
+.scheme span{background:var(--terra-soft);color:var(--terra);border-radius:8px;padding:5px 10px}
+.scheme i{color:var(--ink-2);font-style:normal;align-self:center}
+
+/* ===== Cards grid (S4) ===== */
+.pick-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px;margin:12px 0}
+.pick{border:2px solid var(--line);border-radius:12px;background:#fff;padding:14px;text-align:left;font-size:14.5px;min-height:84px;transition:border-color .12s,background .12s}
+.pick:hover{border-color:var(--teal)}
+.pick.sel{border-color:var(--teal);background:var(--teal-soft)}
+.pick.sel::after{content:"✓";float:right;font-weight:900;color:var(--teal)}
+.subhead{font-weight:800;margin:20px 0 6px;color:var(--teal-dark)}
+.sim{margin-top:14px;background:var(--teal-soft);border-radius:12px;padding:16px;display:none}
+.sim.show{display:block}
+
+/* ===== Chat (S5) ===== */
+.chat{border:1px solid var(--line);border-radius:14px;overflow:hidden;margin:14px 0}
+.chat-head{background:var(--teal);color:#fff;font-weight:700;padding:10px 16px;font-size:14px}
+.chat-body{padding:16px;max-height:360px;overflow-y:auto;background:#FAFCFB}
+.msg{max-width:86%;border-radius:14px;padding:10px 14px;margin:8px 0;font-size:15px}
+.msg.stu{background:#fff;border:1px solid var(--line);border-bottom-left-radius:4px}
+.msg.me{background:var(--teal);color:#fff;margin-left:auto;border-bottom-right-radius:4px}
+.msg.sys{background:var(--terra-soft);color:var(--terra);font-size:14px;font-weight:600;max-width:100%;text-align:center}
+.msg .who-tag{display:block;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--terra);margin-bottom:3px}
+
+/* ===== Final ===== */
+.total-big{font-family:"Montserrat","Manrope",sans-serif;font-size:clamp(40px,9vw,60px);font-weight:800;color:var(--teal-dark);line-height:1}
+.verdict{font-size:19px;font-weight:800;margin:10px 0}
+.badge{display:inline-block;background:linear-gradient(120deg,var(--teal),var(--terra));color:#fff;font-weight:800;border-radius:999px;padding:8px 20px;font-size:15px;margin:6px 0}
+table.res{width:100%;border-collapse:collapse;margin:16px 0;font-size:15px}
+table.res th,table.res td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left}
+table.res th{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--ink-2)}
+table.res td:last-child,table.res th:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.advice{background:var(--terra-soft);border-left:4px solid var(--terra);border-radius:8px;padding:12px 16px;margin:10px 0;font-size:15px}
+.brief-box{background:var(--teal-soft);border-radius:12px;padding:16px;margin:14px 0}
+.brief-box p{margin:6px 0;font-size:15px}
+
+/* ===== Modal ===== */
+.modal{position:fixed;inset:0;background:rgba(20,30,28,.5);display:none;align-items:center;justify-content:center;z-index:100;padding:18px}
+.modal.open{display:flex}
+.modal-card{background:#fff;border-radius:16px;max-width:520px;width:100%;max-height:80vh;overflow-y:auto;padding:24px;box-shadow:var(--shadow)}
+.lb-row{display:flex;justify-content:space-between;gap:10px;padding:9px 4px;border-bottom:1px dashed var(--line);font-size:15px}
+.lb-row.you{background:var(--teal-soft);border-radius:8px;padding:9px 10px;font-weight:800}
+footer{padding:24px 0;color:var(--ink-2);font-size:13px;text-align:center}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:10px;padding:10px 18px;font-size:14px;display:none;z-index:200}
+.toast.show{display:block}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <div class="brand">ОПЕРАЦИЯ <span>«СИНИЙ ШУМ»</span></div>
+    <div class="score-pill" id="scorePill" hidden>Баллы: <b id="scoreNow">0</b></div>
+    <div class="timer" id="timer" hidden>30:00</div>
+  </div>
+  <div class="wrap"><div class="progress" id="progressBar" hidden><i id="progressFill"></i></div></div>
+</header>
+<div class="reminder" id="reminder">⏳ Осталось 5 минут. Если застряли на станции — берите подсказку (−2) и двигайтесь дальше.</div>
+
+<main class="wrap" id="app" aria-live="polite"></main>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true">
+  <div class="modal-card" id="modalBody"></div>
+</div>
+<div class="toast" id="toast"></div>
+
+<footer>Кафедра факультетской педиатрии и неонатологии · БашГМУ · КР по ВПС: тетрада Фалло, ТМА, коарктация аорты, ОАП, ДМПП, ДМЖП, стенозы аорты и лёгочной артерии</footer>
+
+<script>
+'use strict';
+/* ================= Данные (КР по ВПС: тетрада Фалло, ТМА, коарктация, ОАП, ДМПП, ДМЖП, стенозы) ================= */
+const SAVE_KEY='op_vps_siniy_shum_2024_v1';
+const TOTAL_TIME=30*60;
+
+const STATIONS={
+ 1:{name:'Шум и цианоз',icon:'🫀',skill:'Частота, коды и классификация ВПС',minutes:5,max:12,
+    hint:'ДМЖП — 20–32% всех ВПС (изолированный — 25%, в сочетании — 50%), Q21.0. ДМПП — 7,1–8,7% ВПС, вторичный дефект 80%, первичный 15%, чаще у девочек 1:2, Q21.1. ОАП закрывается в первые 2–3 недели, допускается до 3 месяцев; при массе менее 1000 г — 80%, Q25.0. Коарктация — 6–7% ВПС, Q25.1, критическая форма дуктус-зависимая. Стеноз клапана ЛА: градиент ПЖ/ЛА менее 25 — лёгкий, 25–49 — средний, 50–79 — выраженный, более 80 — тяжёлый; операция при 50 и более.'},
+ 2:{name:'Диагноз и дифдиагностика',icon:'🔬',skill:'Транспозиция против тетрады Фалло',minutes:5,max:15,
+    hint:'ТМА (Q20.3): предсердно-желудочковая конкордантность и желудочково-артериальная дискордантность; цианоз с рождения, не меняющийся на кислороде; аорта от ПЖ, лёгочная артерия от ЛЖ. Немедленно алпростадил 0,01–0,1 мкг/кг/мин до операции. Тетрада Фалло (Q21.3): цианоз к концу 1-го – началу 2-го года у 70–80%, присаживание на корточки, шум стеноза ЛА в III–IV межреберье, рентген «башмачок», коррекция по достижении массы 3 кг.'},
+ 3:{name:'Каскад тетрады Фалло',icon:'🔗',skill:'От анатомии до цианотического приступа',minutes:4,max:15,
+    hint:'Инфундибулярный стеноз ПЖ + большой подаортальный ДМЖП + декстрапозиция аорты + гипертрофия ПЖ → сопротивление выбросу в ЛА выше системного → сброс справа налево через ДМЖП → артериальная гипоксемия и снижение лёгочного кровотока → компенсаторная полицитемия (Hb более 190 г/л) → при крике и дефекации спазм ВОПЖ с одышечно-цианотическим приступом и присаживанием на корточки.'},
+ 4:{name:'Стабилизация и сроки операции',icon:'💉',skill:'Простагландин, Рашкинд, переключение',minutes:5,max:15,
+    hint:'Новорождённому с ТМА сразу после установления венозного доступа — непрерывная инфузия алпростадила 0,01–0,1 мкг/кг/мин (дозы выше 0,05 требуют ОРИТ), вплоть до операции; при рестриктивном межпредсердном сообщении и ацидозе — ИВЛ, миорелаксанты, баллонная атриосептостомия по Рашкинду; при упущенном времени — двухэтапное лечение: суживание ЛА и анастомоз, затем переключение через 4–6 месяцев.'},
+ 5:{name:'Дежурство: четыре вызова',icon:'🚑',skill:'ГЗФАП, коарктация, приступ, ДМПП',minutes:5,max:18,
+    hint:'ГЗФАП у недоношенного: ибупрофен в/в 10 мг/кг, затем 5 мг/кг через 24 ч (3 введения), со 2-х по 6-е сутки. Критическая коарктация: алпростадил + кардиохирург. Одышечно-цианотический приступ: коленно-локтевое положение, кислород, инфузия, бензодиазепин, β-адреноблокатор. Вторичный ДМПП лечится эндоваскулярно (до 36 мм, края не менее 5 мм).'},
+ 6:{name:'Защита плана ведения',icon:'📋',skill:'Лист назначений и памятка семье',minutes:4,max:15,
+    hint:'Подбирайте и терапию (п. 3), и контроль (п. 4) под конкретный кейс: большой ДМЖП с сердечной недостаточностью — симптоматическая терапия и коррекция при неэффективности; клапанный стеноз аорты с градиентом 70 мм рт. ст. — ограничение нагрузок и катетеризация с баллонной вальвулопластикой при градиенте более 64 мм рт. ст.; стеноз клапана ЛА с градиентом 30 мм рт. ст. — наблюдение, операция при 50 и более.'}
+};
+
+const S1_QUESTIONS=[
+ {q:'Какой врождённый порок сердца встречается чаще всего и какова его доля в структуре ВПС?',
+  opts:[
+    'Дефект межпредсердной перегородки — 40–50% всех ВПС, потому что часто выявляется случайно',
+    'Дефект межжелудочковой перегородки — 20–32% всех ВПС: изолированно в 25% случаев, ещё в 50% — в сочетании с другими пороками',
+    'Открытый артериальный проток — самый частый ВПС, особенно у доношенных девочек'
+  ],
+  correct:1,
+  fb:'ДМЖП (Q21.0) — самый распространённый ВПС: 20–32% в структуре пороков, изолированно — 25% всех ВПС, в сочетании с другими пороками — 50%. Перимембранозные дефекты составляют 61–80% всех ДМЖП, мышечные — 5–20%. Из-за спонтанного закрытия небольших дефектов частота ДМЖП с возрастом снижается.'},
+ {q:'Какая форма дефекта межпредсердной перегородки встречается чаще и что важно помнить об эпидемиологии ДМПП?',
+  opts:[
+    'Вторичный ДМПП — около 80% всех ДМПП (первичный — 15%); порок чаще встречается у женщин (1:2) и составляет 7,1–8,7% всех ВПС',
+    'Первичный ДМПП — 80%, он чаще встречается у мальчиков',
+    'Общее предсердие — самая частая форма ДМПП, а пол не влияет на частоту'
+  ],
+  correct:0,
+  fb:'ДМПП (Q21.1) — 7,1–8,7% всех ВПС, у 30–50% детей с ВПС дефект является частью порока; соотношение женщин и мужчин 1:2. Вторичный ДМПП — около 80%, первичный — 15%. Клиника скудная: утомляемость и одышка при нагрузке, склонность к рецидивам респираторных инфекций, а лёгочная артериальная гипертензия развивается обычно на 3–4-м десятилетии жизни (8–10% взрослых).'},
+ {q:'Когда открытый артериальный проток считается патологией и у кого он встречается наиболее часто?',
+  opts:[
+    'Проток — норма до 1 года у всех детей, патологией его не считают',
+    'В норме проток закрывается в первые 2–3 недели жизни с допустимой персистенцией до 3 месяцев; при массе тела менее 1000 г ОАП встречается в 80% случаев, у доношенных — крайне редко',
+    'ОАП чаще выявляется у доношенных мальчиков, у недоношенных он не встречается'
+  ],
+  correct:1,
+  fb:'ОАП (Q25.0) — 7% всех ВПС и 3% критических ВПС, около 0,14–0,3 на 1000 живорождённых. Чем меньше масса тела, тем чаще персистенция: при 1500–2000 г — 15–20%, при массе менее 1000 г — 80%. У лиц женского пола ОАП встречается в три раза чаще. В 5–10% случаев проток сочетается с другими ВПС.'},
+ {q:'Что характерно для критической коарктации аорты у новорождённого?',
+  opts:[
+    'Артериальная гипотензия на руках при высоком давлении на ногах и «машинный» шум над лёгочной артерией',
+    'Дуктус-зависимая гемодинамика: после закрытия ОАП нарастает ишемия нижней половины тела — снижение диуреза, ослабление моторики кишечника, ослабление пульса на ногах и разница артериального давления между руками и ногами',
+    'Изолированный систолический шум без изменений пульса и артериального давления'
+  ],
+  correct:1,
+  fb:'Коарктация аорты (Q25.1) — 2–5 на 10 000 новорождённых, 6–7% всех ВПС, в 2 раза чаще у мальчиков, в 80% случаев изолированная. Критическая (предуктальная) форма относится к критическим ВПС: при естественном закрытии протока дефицит кровотока доминирует над симптомами сердечной недостаточности и ведёт к ишемии почек и желудочно-кишечного тракта, вплоть до полиорганной недостаточности. Поэтому важна медикаментозная поддержка функции ОАП на дооперационном этапе.'},
+ {q:'Как оценивается степень врождённого стеноза клапана лёгочной артерии?',
+  opts:[
+    'Менее 25 мм рт. ст. — лёгкий, 25–49 — средней степени, 50–79 — выраженный, более 80 — тяжёлый; хирургическое лечение рекомендуется при градиенте 50 мм рт. ст. и более',
+    'Лёгкий — до 50 мм рт. ст., тяжёлый — более 50, операция показана при любом градиенте',
+    'Степень определяется только по систолическому давлению в правом желудочке, градиент не используется'
+  ],
+  correct:0,
+  fb:'Классификация по систолическому градиенту ПЖ/ЛА: менее 25 мм рт. ст. — умеренный (лёгкий) стеноз, 25–49 — средней степени тяжести, 50–79 — выраженный, более 80 — тяжёлый. Хирургическое лечение рекомендуется при градиенте 50 мм рт. ст. и более; в периоде новорождённости показания в первую очередь определяются клиническим состоянием ребёнка и степенью выраженности стеноза.'},
+ {q:'Что такое синдром Эйзенменгера и как он меняет тактику?',
+  opts:[
+    'Обратимая лёгочная гипертензия при большом сбросе, при которой показано срочное закрытие дефекта',
+    'Сочетание ДМЖП и коарктации аорты, требующее одномоментной коррекции',
+    'Необратимая лёгочная сосудистая болезнь при длительном лево-правом сбросе: давление в лёгочной артерии сопоставимо с системным, сброс становится право-левым, появляется цианоз, а закрытие дефекта противопоказано'
+  ],
+  correct:2,
+  fb:'Синдром Эйзенменгера формируется при длительном лево-правом сбросе: давление в лёгочной артерии превышает 0,9 системного при Qp/Qs менее 1,5, сброс становится право-левым и появляется цианоз. На ранних стадиях изменения (гипертрофия медии и интимы) потенциально обратимы, позже развиваются плексиформные поражения и артериит, и хирургическая коррекция уже противопоказана.'}
+];
+
+const S2_BANK=[
+ {id:'b1',t:'Транспозиция магистральных артерий (Q20.3): предсердно-желудочковая конкордантность при желудочково-артериальной дискордантности — аорта отходит от правого желудочка, лёгочная артерия — от левого',good:1},
+ {id:'b2',t:'ведущий симптом — цианоз с рождения, интенсивность которого не меняется при ингаляции кислорода; при недостаточном смешивании крови нарастают гипоксемия, ацидоз и недостаточность кровообращения',good:1},
+ {id:'b3',t:'ЭхоКГ — основной метод: подтвердить дискордантность, измерить межпредсердное сообщение и ОАП; катетеризация сердца нужна только при неясной анатомии и перед операцией',good:1},
+ {id:'b4',t:'немедленно начать непрерывную инфузию алпростадила 0,01–0,1 мкг/кг/мин для сохранения ОАП и перевести новорождённого в кардиохирургический стационар',good:1},
+ {id:'x1',t:'Тетрада Фалло (Q21.3) — цианоз при этом пороке, как правило, появляется к концу первого года жизни',good:0},
+ {id:'x2',t:'Провести пробу с кислородом и повторить ЭхоКГ через месяц в плановом порядке',good:0},
+ {id:'x3',t:'Назначить диуретики, ограничить жидкость и выписать под наблюдение участкового педиатра',good:0},
+ {id:'x4',t:'Диагноз транспозиции можно подтвердить только при катетеризации полостей сердца',good:0},
+ {id:'x5',t:'Начать антибактериальную терапию широкого спектра как основное лечение',good:0},
+ {id:'x6',t:'Назначить ингаляцию кислорода 10 л/мин как радикальный метод устранения цианоза',good:0}
+];
+const S2_ORDER=['b1','b2','b3','b4'];
+const S2_DIFF=[
+ {id:'tf',t:'Тетрада Фалло (Q21.3), классическая форма: цианоз и одышка при нагрузке, присаживание на корточки, систолический шум стеноза лёгочной артерии в III–IV межреберье, рентгенограмма в форме «башмачка»; показана ранняя радикальная коррекция по достижении массы тела 3 кг',ok:1},
+ {id:'tma',t:'Транспозиция магистральных артерий, потому что цианоз появляется при нагрузке',ok:0},
+ {id:'dmpp',t:'ДМПП с лёгочной гипертензией: шум во II межреберье слева и снижение сатурации',ok:0}
+];
+
+const S3_FRAGS=[
+ {id:'f1',t:'Анатомическая основа (Q21.3): инфундибулярный стеноз правого желудочка + большой подаортальный ДМЖП + декстрапозиция аорты, «сидящей верхом» над дефектом, + гипертрофия правого желудочка.'},
+ {id:'f2',t:'Сопротивление выбросу в лёгочную артерию становится выше системного, поэтому кровь сбрасывается справа налево через ДМЖП.'},
+ {id:'f3',t:'Снижение лёгочного кровотока и артериальная гипоксемия дают цианоз, одышку при кормлении и крике, отставание в физическом развитии.'},
+ {id:'f4',t:'Хроническая гипоксемия вызывает компенсаторную полицитемию — гемоглобин выше 190 г/л с риском тромбозов и нарушений мозгового кровотока.'},
+ {id:'f5',t:'При крике, дефекации и нагрузке спазм выводного отдела правого желудочка увеличивает право-левый сброс: развивается одышечно-цианотический приступ, а присаживание на корточки повышает периферическое сопротивление и уменьшает сброс.'}
+];
+const S3_ORDER=['f1','f2','f3','f4','f5'];
+const S3_LABELS=['Анатомия','Сброс','Гипоксемия','Полицитемия','Приступ'];
+
+const S4_STEPS=[
+ {id:'w1',t:'Начать непрерывную инфузию алпростадила 0,01–0,1 мкг/кг/мин внутривенно для поддержания проходимости ОАП — вплоть до операции',ok:1},
+ {id:'w2',t:'Перевести новорождённого в кардиохирургический стационар; при рестриктивном межпредсердном сообщении и ацидозе — ИВЛ, миорелаксанты, дополнительная инсуффляция кислорода и баллонная атриосептостомия по Рашкинду',ok:1},
+ {id:'w3',t:'Обеспечить мониторинг ЧСС, ЧД, АД, сатурации и лактата на фоне инфузии простагландина, кардиотоническую поддержку при гипоперфузии',ok:1},
+ {id:'l1',t:'Назначить ингаляцию кислорода 100% как основную терапию гипоксемии при транспозиции',ok:0},
+ {id:'l2',t:'Назначить ибупрофен для закрытия артериального протока',ok:0},
+ {id:'l3',t:'Назначить ингибитор АПФ при систолической дисфункции системного правого желудочка',ok:0},
+ {id:'l4',t:'Выжидать до 3 месяцев, контролируя сатурацию амбулаторно',ok:0},
+ {id:'l5',t:'Провести катетеризацию сердца до ЭхоКГ как первый диагностический шаг',ok:0}
+];
+const S4_CONTROLS=[
+ {id:'c1',t:'При неэффективности стабилизации (сохраняющийся лактат-ацидоз, невозможность удержать сатурацию) — экстренный консилиум с кардиохирургами и атриосептостомия; операция артериального переключения выполняется в раннем возрасте, а при упущенном времени — двухэтапно: суживание лёгочной артерии с анастомозом, затем переключение через 4–6 месяцев',ok:1},
+ {id:'c2',t:'Дождаться самостоятельного закрытия протока, выписать домой с домашней кислородотерапией и вернуться к вопросу операции после года',ok:0}
+];
+
+const S5_ROUNDS=[
+ {who:'ОРИТ новорождённых · Ребёнок 28 недель гестации',
+  stu:'Масса 900 г, 4-е сутки жизни, на ИВЛ. Появились скачки артериального давления, усиление потребности в кислороде, диурез снизился. ЭхоКГ: гемодинамически значимый функционирующий артериальный проток 3 мм, сброс слева направо. Что предпринять?',
+  opts:[
+   {t:'Увеличить фракцию кислорода до 100% и добавить диуретик — проток со временем закроется сам, медикаментозное закрытие не требуется.',score:0,fail:1,
+    failMsg:'Опасный тупик! При гемодинамически значимом протоке у глубоко недоношенного ребёнка показана медикаментозная терапия по решению консилиума: без закрытия протока нарастают гиперволемия малого круга и системная гипоперфузия с поражением кишечника, почек и головного мозга.'},
+   {t:'По решению консилиума начать медикаментозное закрытие протока ибупрофеном внутривенно: 1-е введение 10 мг/кг, 2-е и 3-е — по 5 мг/кг с интервалом 24 часа (сроки закрытия — со 2-х по 6-е сутки жизни), с контролем диуреза, креатинина и тромбоцитов; при неэффективности или противопоказаниях — перевязка протока или эндоваскулярная окклюзия.',score:5},
+   {t:'Ограничить объём жидкости и назначить фуросемид, вопрос о закрытии протока не обсуждать.',score:2}
+  ]},
+ {who:'Приёмное отделение · Новорождённый 7 суток',
+  stu:'Вялый, не сосёт, диурез снижен, живот вздут. Пульсация на бедренных артериях ослаблена, артериальное давление на руках 95/60 мм рт. ст., на ногах 65/35 мм рт. ст., SpO2 96%. Мама отмечает, что ребёнок «перестал мочиться со вчерашнего дня». Ваша тактика?',
+  opts:[
+   {t:'Госпитализировать с диагнозом кишечной инфекции, начать инфузионную терапию и наблюдать в динамике.',score:0,fail:1,
+    failMsg:'Опасный тупик! Разница артериального давления между руками и ногами, ослабление пульса на бедренных артериях, олигурия и вздутие живота — картина критической коарктации аорты с дуктус-зависимой гемодинамикой. Промедление ведёт к ишемическому поражению почек и кишечника вплоть до полиорганной недостаточности.'},
+   {t:'Заподозрить критическую коарктацию аорты: немедленно начать инфузию алпростадила для поддержания проходимости ОАП, обеспечить мониторинг и перевод в кардиохирургический стационар для неотложной коррекции.',score:4},
+   {t:'Назначить гипотензивную терапию и выписать под наблюдение кардиолога по месту жительства.',score:2}
+  ]},
+ {who:'Приёмное отделение · Мальчик 8 месяцев с тетрадой Фалло',
+  stu:'После плача в течение 20 минут цианоз резко нарос, дыхание стало частым и глубоким, ребёнок беспокоен, SpO2 70%, тоны сердца приглушены. Ранее цианоз появлялся только при нагрузке. Ваши действия?',
+  opts:[
+   {t:'Уложить ребёнка горизонтально и ввести нитраты для расширения сосудов, продолжить наблюдение.',score:0,fail:1,
+    failMsg:'Опасный тупик! Нитраты снижают периферическое сопротивление и усиливают право-левый сброс, усугубляя гипоксемию. Горизонтальное положение тоже ухудшает состояние: при одышечно-цианотическом приступе ребёнка укладывают с приподнятыми ногами либо он сам принимает коленно-локтевое положение.'},
+   {t:'Купировать одышечно-цианотический приступ: коленно-локтевое положение, ингаляция увлажнённого кислорода, инфузионная терапия, производное бензодиазепина и бета-адреноблокатор; при неэффективности — перевод в ОРИТ и обсуждение сроков радикальной коррекции.',score:5},
+   {t:'Дать кислород через маску и наблюдать 30 минут, не меняя положения тела.',score:2}
+  ]},
+ {who:'Поликлиника · Девочка 6 лет',
+  stu:'Вторичный ДМПП 22 мм, Qp/Qs 2,1, края дефекта состоятельные. Жалоб нет, физическое развитие в норме, при ЭхоКГ — расширение правых отделов, давление в лёгочной артерии пока нормальное. Родители спрашивают, нужно ли что-то делать. Ваш ответ?',
+  opts:[
+   {t:'Отказать в лечении: жалоб нет, значит, дефект можно не закрывать.',score:0,fail:1,
+    failMsg:'Опасный тупик! Некоррегированный ДМПП с объёмной перегрузкой правых отделов ведёт к лёгочной артериальной гипертензии, предсердным аритмиям, парадоксальной эмболии и снижению выживаемости. Показанием к закрытию служит значимый сброс, а не наличие жалоб.'},
+   {t:'Рекомендовать эндоваскулярное закрытие вторичного ДМПП окклюдером как приоритетный метод (размер до 36 мм, края не менее 5 мм, отношение диаметра диска к диаметру перегородки менее 1); при невозможности — операция в условиях искусственного кровообращения.',score:4},
+   {t:'Назначить диуретики и наблюдать до 18 лет, избегая любого вмешательства.',score:2}
+  ]}
+];
+
+const S6_CASES=[
+ {id:'case_dmzhp',t:'Ребёнок 2 месяцев, большой нерестриктивный ДМЖП: одышка, тахикардия, плохая прибавка массы, застойные хрипы, сердечная недостаточность не поддаётся медикаментозной терапии',needTx:'dmzhp_tx',needCtrl:'k_dmzhp'},
+ {id:'case_ao',t:'Подросток 14 лет, врождённый клапанный стеноз аорты: жалоб нет, систолический градиент ЛЖ/аорта 70 мм рт. ст., гипертрофия левого желудочка',needTx:'ao_tx',needCtrl:'k_ao'},
+ {id:'case_la',t:'Ребёнок 5 лет, клапанный стеноз лёгочной артерии: градиент ПЖ/ЛА 30 мм рт. ст., жалоб нет, физическая нагрузка переносится хорошо',needTx:'la_tx',needCtrl:'k_la'}
+];
+const S6_TXS=[
+ {id:'dmzhp_tx',t:'Симптоматическая терапия сердечной недостаточности (диуретики, ограничение объёма жидкости, кардиотоническая поддержка при прогрессировании) с первичной коррекцией дефекта при больших нерестриктивных ДМЖП и неэффективности медикаментозной терапии у детей первых 6 месяцев; при лёгочной гипертензии оперируют при индексе ЛСС менее 6 единиц Вуда/м² и ЛСС/ПСС менее 0,3'},
+ {id:'ao_tx',t:'Ограничение изометрических нагрузок и спорта высоких достижений, динамическое ЭхоКГ-наблюдение; при систолическом градиенте более 64 мм рт. ст. — катетеризация левых отделов сердца с одномоментной баллонной вальвулопластикой, при выраженном и резком стенозе — обсуждение хирургического вмешательства'},
+ {id:'la_tx',t:'Наблюдение без вмешательства: при градиенте ПЖ/ЛА менее 50 мм рт. ст. хирургическое лечение не показано; при нарастании градиента до 50 мм рт. ст. и более — обсуждение вальвулопластики или операции'},
+ {id:'wrong_tx',t:'Сразу назначить дигоксин всем пациентам и запретить любую физическую активность независимо от порока'}
+];
+const S6_CTRL=[
+ {id:'k_dmzhp',t:'ЭхоКГ-контроль размеров дефекта, объёмов левого желудочка и давления в лёгочной артерии, оценка прибавки массы и признаков недостаточности кровообращения; профилактика инфекционного эндокардита по показаниям и вакцинация по календарю'},
+ {id:'k_ao',t:'Ежегодный контроль градиента и сократительной способности левого желудочка, ЭКГ и артериального давления, ограничение соревновательных нагрузок, профилактика инфекционного эндокардита при показаниях; при появлении жалоб — внеочередная ЭхоКГ'},
+ {id:'k_la',t:'ЭхоКГ-контроль градиента ПЖ/ЛА и размеров правого желудочка один раз в год; при появлении одышки, снижении толерантности к нагрузке или росте градиента — внеочередной осмотр и пересмотр тактики'},
+ {id:'k_wrong',t:'Контроль только по самочувствию без ЭхоКГ и постоянный медицинский отвод от прививок и физической культуры'}
+];
+
+const VERB_SUFFIXES=['ть','тся','ться','ю','ешь','ет','ем','ете','ут','ют','ишь','ит','им','ите','ат','ят','гу','жу','чу','шь','ла','ло','ли','л','те'];
+const VERBS=['наносите','используйте','ведите','вызывайте','приходите','контролируйте','следите','давайте','принимайте','купайте','увлажняйте','избегайте','продолжайте','соблюдайте','обратитесь','покажите','сообщите','отмечайте','привейте','исключите','проверьте','смазывайте'];
+
+/* ================= Утилиты ================= */
+const $=s=>document.querySelector(s);
+const app=$('#app');
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function fmtTime(s){s=Math.max(0,s);return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')}
+function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),2400)}
+function track(ev,data){if(Array.isArray(window.dataLayer))window.dataLayer.push(Object.assign({event:ev},data||{}))}
+function hasVerb(text){
+  const low=text.toLowerCase();
+  for(const v of VERBS)if(low.includes(v))return true;
+  const words=low.replace(/[^a-zа-яё\s-]/gi,' ').split(/\s+/).filter(Boolean);
+  return words.some(w=>VERB_SUFFIXES.some(sfx=>w.length>sfx.length+1&&w.endsWith(sfx)));
+}
+
+/* ================= Состояние и таймер ================= */
+let G=null;
+let tickH=null;
+
+function save(){try{localStorage.setItem(SAVE_KEY,JSON.stringify(G))}catch(e){}}
+function loadSave(){try{const r=localStorage.getItem(SAVE_KEY);return r?JSON.parse(r):null}catch(e){return null}}
+function clearSave(){try{localStorage.removeItem(SAVE_KEY)}catch(e){}}
+
+function newGame(name){
+  G={name:name,screen:'start_done',stationIdx:0,scores:{},data:{},startTs:Date.now(),remaining:TOTAL_TIME,hintsUsed:{},bonus:0,penalty:0,done:false,reminded:false};
+  save();track('quest_start',{name:name,topic:'vps_congenital_2024'});startTick();renderStation(0);
+}
+function startTick(){
+  stopTick();
+  tickH=setInterval(()=>{
+    if(!G||G.done)return;
+    G.remaining--;
+    const t=$('#timer');
+    t.textContent=fmtTime(G.remaining);
+    t.classList.toggle('warn',G.remaining<=300);
+    if(G.remaining===300&&!G.reminded){G.reminded=true;$('#reminder').classList.add('show');save()}
+    if(G.remaining<=0){$('#reminder').classList.remove('show');finishGame(true)}
+  },1000);
+}
+function stopTick(){if(tickH){clearInterval(tickH);tickH=null}}
+
+function totalScore(){let s=G.bonus-G.penalty;for(const k in G.scores)s+=G.scores[k];return Math.min(100,Math.max(0,s))}
+function updateHud(){
+  const inGame=G&&!G.done&&G.screen!=='start';
+  $('#timer').hidden=!inGame;
+  $('#scorePill').hidden=!inGame;
+  $('#progressBar').hidden=!inGame;
+  if(inGame){
+    $('#scoreNow').textContent=totalScore();
+    $('#timer').textContent=fmtTime(G.remaining);
+    $('#timer').classList.toggle('warn',G.remaining<=300);
+    const done=Object.keys(G.scores).length;
+    $('#progressFill').style.width=(done/6*100)+'%';
+  }
+}
+
+/* ================= Каркас станции ================= */
+function stationShell(idx,inner){
+  const st=STATIONS[idx+1];
+  const hintUsed=G.hintsUsed[idx];
+  return `<div class="card">
+    <div class="eyebrow">Станция ${idx+1} из 6 · ${st.icon} ${st.skill}</div>
+    <h2>${st.name}</h2>
+    <div class="station-meta">
+      <span class="tag">⏱ до ${st.minutes} мин</span>
+      <span class="tag terra">макс. ${st.max} баллов</span>
+    </div>
+    ${inner}
+    <div class="btn-row">
+      <button class="hint-btn" id="hintBtn" ${hintUsed?'disabled':''}>💡 Подсказка (−2 балла)${hintUsed?' · использована':''}</button>
+    </div>
+    <div class="hint-box ${hintUsed?'show':''}" id="hintBox">${st.hint}</div>
+  </div>`;
+}
+function bindHint(idx){
+  $('#hintBtn').addEventListener('click',()=>{
+    if(G.hintsUsed[idx])return;
+    G.hintsUsed[idx]=1;G.penalty+=2;
+    $('#hintBox').classList.add('show');$('#hintBtn').disabled=true;
+    $('#hintBtn').textContent='💡 Подсказка использована (−2)';save();updateHud();
+  });
+}
+function completeStation(idx,score,dataKey,dataVal){
+  G.scores[idx]=Math.min(STATIONS[idx+1].max,Math.max(0,score));
+  if(dataKey)G.data[dataKey]=dataVal;
+  save();updateHud();
+}
+function showInterim(idx,bodyText,btnLabel){
+  app.innerHTML=`<div class="card">
+    <div class="eyebrow">Станция ${idx+1} пройдена</div>
+    <h2>${STATIONS[idx+1].icon} ${STATIONS[idx+1].name}</h2>
+    <div class="feedback info show" style="display:block">${bodyText}</div>
+    <div class="btn-row"><button class="btn" id="nextBtn">${btnLabel}</button></div>
+  </div>`;
+  $('#nextBtn').addEventListener('click',()=>{
+    if(idx+1<6)renderStation(idx+1);else finishGame(false);
+  });
+}
+function speedBonus(idx,usedSec){
+  const par=STATIONS[idx+1].minutes*60;
+  let b=0;
+  if(usedSec<=par*0.6)b=3;else if(usedSec<=par)b=2;else if(usedSec<=par*1.3)b=1;
+  if(b>0)G.bonus+=b;
+  return b;
+}
+
+/* ================= Стартовый экран ================= */
+function renderStart(){
+  G=null;updateHud();stopTick();
+  $('#timer').hidden=true;$('#scorePill').hidden=true;$('#progressBar').hidden=true;
+  $('#reminder').classList.remove('show');
+  const old=loadSave();
+  app.innerHTML=`<div class="card">
+    <div class="eyebrow">Финальная практика · КР по ВПС: тетрада Фалло, ТМА, коарктация аорты, ОАП, ДМПП, ДМЖП, стенозы аорты и лёгочной артерии</div>
+    <h1>Операция <span style="color:var(--terra)">«Синий шум»</span></h1>
+    <p class="lead">Смена в отделении патологии новорождённых и кардиологическом отделении. У вас есть <b>30 минут</b> и шесть клинических станций: от частоты и кодов пороков и градиентов, по которым оценивают стеноз, до каскада тетрады Фалло, алпростадила при транспозиции магистральных артерий, гемодинамически значимого протока у недоношенного и показаний к закрытию ДМПП. Наберите <b>70+ баллов</b> — и получите допуск к самостоятельному ведению детей с врождёнными пороками сердца.</p>
+    <ul class="rule-list">
+      <li><b>6 станций</b> — шумы и цианоз, диагноз и дифдиагностика цианотических пороков, каскад тетрады Фалло, стабилизация при транспозиции, дежурство по четырём вызовам и защита плана ведения.</li>
+      <li><b>Максимум 100 баллов.</b> Вердикт «Допуск к ведению подтверждён» — от 70 баллов.</li>
+      <li><b>Подсказка</b> на станции стоит −2 балла, не больше одной на станцию.</li>
+      <li><b>Бонус за скорость</b> — до +3 баллов за быстро пройденную станцию.</li>
+      <li>Таймер <b>не остановить</b>: на 25-й минуте напомним, на 30-й — принудительный финал.</li>
+      <li>Весь контент — по клиническим рекомендациям по ВПС (тетрада Фалло, ТМА, коарктация аорты, ОАП, ДМПП, ДМЖП, врождённые стенозы аорты и лёгочной артерии).</li>
+    </ul>
+    <div class="field" style="margin-top:20px">
+      <label for="pname">Ваши ФИО или позывной (группа)</label>
+      <input type="text" id="pname" maxlength="36" placeholder="например, Иванова_П502" autocomplete="off">
+      <div class="note">Попадёт в локальный лидерборд этого браузера и итоговую строку для преподавателя.</div>
+    </div>
+    <div class="btn-row">
+      <button class="btn" id="goBtn">Начать смену</button>
+      ${old&&!old.done?'<button class="btn ghost" id="resumeBtn">Продолжить сохранённую игру</button>':''}
+    </div>
+  </div>`;
+  const go=()=>{
+    const name=($('#pname').value||'').trim()||'Педиатр';
+    clearSave();newGame(name);
+  };
+  $('#goBtn').addEventListener('click',go);
+  $('#pname').addEventListener('keydown',e=>{if(e.key==='Enter')go()});
+  const rb=$('#resumeBtn');
+  if(rb)rb.addEventListener('click',()=>{
+    G=old;startTick();updateHud();
+    if(G.remaining<=300)$('#reminder').classList.add('show');
+    const done=Object.keys(G.scores).length;
+    if(G.stationIdx<6&&done<6)renderStation(G.stationIdx);else finishGame(false);
+  });
+}
+
+/* ================= Станция 1: Шум и цианоз ================= */
+function renderS1(){
+  const idx=0;G.stationIdx=idx;save();
+  let qi=0,score=0,answered=false;const t0=Date.now();
+  function draw(){
+    const q=S1_QUESTIONS[qi];
+    const opts=q.opts.map((o,i)=>`<button class="opt" data-i="${i}"><span class="k">${'АБВ'[i]}</span><span>${esc(o)}</span></button>`).join('');
+    app.innerHTML=stationShell(idx,`
+      <p class="lead">Быстрая проверка базы по клиническим рекомендациям по врождённым порокам сердца. Шесть вопросов — после каждого сразу разбор.</p>
+      <div class="station-meta"><span class="tag">Вопрос ${qi+1} из ${S1_QUESTIONS.length}</span><span class="tag terra">2 балла за верный</span></div>
+      <h3 style="margin-top:6px">${esc(q.q)}</h3>
+      <div id="opts">${opts}</div>
+      <div class="feedback" id="fb"></div>
+      <div class="btn-row"><button class="btn" id="nextQ" hidden>${qi<S1_QUESTIONS.length-1?'Следующий вопрос':'Завершить станцию'}</button></div>`);
+    bindHint(idx);
+    $('#opts').querySelectorAll('.opt').forEach(btn=>{
+      btn.addEventListener('click',()=>{
+        if(answered)return;answered=true;
+        const i=+btn.dataset.i,ok=i===q.correct;
+        if(ok)score+=2;
+        $('#opts').querySelectorAll('.opt').forEach(b=>{
+          b.disabled=true;
+          if(+b.dataset.i===q.correct)b.classList.add('correct');
+          else if(b===btn)b.classList.add('wrong');
+        });
+        const fb=$('#fb');fb.className='feedback show '+(ok?'ok':'bad');
+        fb.innerHTML=(ok?'<b>Верно.</b> ':'<b>Мимо.</b> ')+esc(q.fb);
+        $('#nextQ').hidden=false;$('#nextQ').focus();
+      });
+    });
+    $('#nextQ').addEventListener('click',()=>{
+      qi++;answered=false;
+      if(qi<S1_QUESTIONS.length)draw();
+      else{
+        const b=speedBonus(idx,(Date.now()-t0)/1000);
+        completeStation(idx,score);
+        track('quest_station',{station:1,score});
+        showInterim(idx,`Вы набрали <b>${score} из 12</b> баллов.${b?` Бонус за скорость: <b>+${b}</b>.`:''} Частота пороков, коды МКБ-10 и градиенты, по которым оценивают стеноз, — фундамент диагностики ВПС у ребёнка.`,'К станции 2 →');
+      }
+    });
+  }
+  draw();
+}
+
+/* ================= Станция 2: Диагноз и дифдиагностика ================= */
+function renderS2(){
+  const idx=1;G.stationIdx=idx;save();
+  const t0=Date.now();
+  let seq=[];
+  let bestTextScore=0;
+  let checked=false;
+  let diffPicked=null;
+  let diffScore=0;
+  let fbText={cls:'',html:''};
+  let fbDiff={cls:'',html:''};
+  const bankShuffled=shuffle(S2_BANK);
+
+  function scoreText(){
+    const goodSeq=seq.filter(id=>S2_ORDER.includes(id));
+    const extraWrong=seq.filter(id=>!S2_ORDER.includes(id)).length;
+    let sc=0;
+    for(let i=0;i<S2_ORDER.length;i++)if(goodSeq[i]===S2_ORDER[i])sc+=3;
+    sc-=extraWrong*2;
+    return Math.max(0,sc);
+  }
+  function draw(){
+    const chips=bankShuffled.map(b=>{
+      const used=seq.includes(b.id);
+      return `<button class="chip ${used?'used':''}" data-id="${b.id}" ${used?'disabled':''}>${esc(b.t)}</button>`;
+    }).join('');
+    const asm=seq.length
+      ?seq.map((id,i)=>{const b=S2_BANK.find(x=>x.id===id);return `<button class="chip" data-rm="${i}"><span class="seq-num">${i+1}</span>${esc(b.t)}</button>`}).join('')
+      :'<div class="empty">Кликайте по блокам ниже — они добавятся сюда по порядку. Клик по строке убирает её.</div>';
+    const diffBtns=S2_DIFF.map(d=>{
+      let cls='';
+      if(diffPicked){
+        if(d.ok)cls='correct';
+        else if(d.id===diffPicked)cls='wrong';
+      }
+      return `<button class="opt ${cls}" data-df="${d.id}" ${diffPicked?'disabled':''}><span class="k">•</span><span>${esc(d.t)}</span></button>`;
+    }).join('');
+    app.innerHTML=stationShell(idx,`
+      <div class="case-box">
+        <b>Клиническая задача:</b> Новорождённый 5 суток. Цианоз отмечен с первых часов жизни и не уменьшается при ингаляции кислорода. ЧД 70 в минуту, SpO2 74% на правой руке и 76% на левой ноге, печень +3 см, диурез снижен. ЭхоКГ: аорта отходит от правого желудочка, лёгочная артерия — от левого; межпредсердное сообщение 3 мм, ОАП 2 мм с признаками сужения.
+      </div>
+      <p class="lead">Соберите корректную формулировку диагноза и обязательные шаги по КР «Транспозиция магистральных артерий» из банка блоков (ровно 4 верных блока, лишние дистракторы штрафуются −2).</p>
+      <div class="subhead">Собранная формулировка</div>
+      <div class="assemble">${asm}</div>
+      <div class="btn-row">
+        <button class="btn small ghost" id="resetBtn">Сбросить</button>
+        <button class="btn small" id="checkBtn">Проверить диагноз</button>
+      </div>
+      <div class="feedback ${fbText.cls}" id="fb">${fbText.html}</div>
+      <div class="subhead">Банк блоков</div>
+      <div class="bank">${chips}</div>
+      <div id="diffBox" ${checked?'':'hidden'}>
+        <div class="subhead">Дифференциальная диагностика с тетрадой Фалло (+3 балла)</div>
+        <p style="font-size:15px;color:var(--ink-2);margin-bottom:8px">Ребёнок 4 месяцев: цианоз и одышка появляются при крике и кормлении, после нагрузки ребёнок присаживается на корточки; SpO2 88%, грубый систолический шум в III–IV межреберье слева от грудины, на рентгенограмме сердце в форме «башмачка». О каком пороке идёт речь и какова тактика?</p>
+        ${diffBtns}
+        <div class="feedback ${fbDiff.cls}" id="fbDiff">${fbDiff.html}</div>
+        <div class="btn-row"><button class="btn" id="finBtn" ${diffPicked?'':'disabled'}>Завершить станцию</button></div>
+      </div>`);
+    bindHint(idx);
+    app.querySelectorAll('[data-id]').forEach(b=>b.addEventListener('click',()=>{seq.push(b.dataset.id);draw()}));
+    app.querySelectorAll('[data-rm]').forEach(b=>b.addEventListener('click',()=>{seq.splice(+b.dataset.rm,1);draw()}));
+    $('#resetBtn').addEventListener('click',()=>{seq=[];draw()});
+    $('#checkBtn').addEventListener('click',()=>{
+      if(seq.length<4){toast('Соберите формулировку минимум из 4 блоков');return}
+      const sc=scoreText();
+      if(sc>bestTextScore)bestTextScore=sc;
+      checked=true;
+      fbText={
+        cls:'show '+(sc>=12?'ok':sc>=6?'info':'bad'),
+        html:sc>=12
+          ?`<b>${sc} из 12 баллов за диагноз.</b> Формулировка диагноза, ведущий признак и неотложная тактика соответствуют КР по транспозиции магистральных артерий. Теперь ответьте на вопрос по дифдиагностике ниже.`
+          :`<b>${sc} из 12 баллов за диагноз</b> (лучший результат: ${bestTextScore}/12). Проверьте анатомические критерии дискордантности, ведущий симптом и неотложные шаги (алпростадил, перевод в кардиохирургический центр) и уберите лишние назначения — при пересборке засчитаем лучший результат.`
+      };
+      track('quest_station_part',{station:2,part:'diagnosis',score:sc});
+      draw();
+    });
+    app.querySelectorAll('[data-df]').forEach(b=>b.addEventListener('click',()=>{
+      if(diffPicked)return;
+      const d=S2_DIFF.find(x=>x.id===b.dataset.df);
+      diffPicked=d.id;
+      diffScore=d.ok?3:0;
+      fbDiff={
+        cls:'show '+(d.ok?'ok':'bad'),
+        html:d.ok
+          ?'<b>Верно (+3 балла).</b> Это тетрада Фалло: цианоз при нагрузке с присаживанием на корточки, шум стеноза лёгочной артерии, сердце в форме «башмачка» на рентгенограмме. Предпочтение отдают ранней радикальной коррекции по достижении массы тела 3 кг.'
+          :'<b>Мимо (0 баллов).</b> Клиника тетрады Фалло складывается из цианоза при нагрузке, присаживания на корточки, шума стеноза лёгочной артерии и рентгенологической картины «башмачка». Транспозиция манифестирует цианозом с рождения, не меняющимся на кислороде, а ДМПП долго протекает бессимптомно.'
+      };
+      draw();
+    }));
+    const fin=$('#finBtn');
+    if(fin)fin.addEventListener('click',()=>{
+      const curText=seq.length>=4?scoreText():0;
+      const total=Math.max(bestTextScore,curText)+diffScore;
+      const b=speedBonus(idx,(Date.now()-t0)/1000);
+      completeStation(idx,total);
+      track('quest_station',{station:2,score:total});
+      showInterim(idx,`Итог станции: <b>${total} из 15</b> баллов.${b?` Бонус за скорость: <b>+${b}</b>.`:''} Транспозиция и тетрада Фалло — два разных цианоза: при ТМА он есть с рождения и не отвечает на кислород, при ТФ появляется при нагрузке. От этого зависит тактика в первые часы.`,'К станции 3 →');
+    });
+  }
+  draw();
+}
+
+/* ================= Станция 3: Каскад тетрады Фалло ================= */
+function renderS3(){
+  const idx=2;G.stationIdx=idx;save();
+  const t0=Date.now();
+  let slots=[null,null,null,null,null];
+  let bestScore=0;
+  let checked=false;
+  let fbState={cls:'',html:''};
+  const fragsShuffled=shuffle(S3_FRAGS);
+
+  function score(){
+    let sc=0;
+    for(let i=0;i<5;i++){
+      if(slots[i]===S3_ORDER[i])sc+=3;
+      else if(i<2)sc-=3;
+    }
+    return Math.max(0,sc);
+  }
+  function fullText(){
+    return slots.map(id=>{const f=S3_FRAGS.find(x=>x.id===id);return f?f.t:''}).filter(Boolean).join(' ');
+  }
+  function draw(){
+    const fragBtns=fragsShuffled.map(f=>{
+      const used=slots.includes(f.id);
+      return `<button class="frag ${used?'used':''}" data-f="${f.id}" ${used?'disabled':''}><span class="k">↦</span><span>${esc(f.t)}</span></button>`;
+    }).join('');
+    const slotHtml=slots.map((id,i)=>{
+      const f=id?S3_FRAGS.find(x=>x.id===id):null;
+      return `<div class="slot ${f?'filled':''}" data-slot="${i}">
+        <span class="lbl">${S3_LABELS[i]}</span>
+        <span>${f?esc(f.t):'<span style="color:var(--ink-2);font-size:14px">выберите звено ниже</span>'}</span>
+      </div>`;
+    }).join('');
+    app.innerHTML=stationShell(idx,`
+      <p class="lead">Патогенез тетрады Фалло разделён на 5 звеньев и перемешан. Восстановите последовательность. Ошибка в первых двух позициях штрафуется вдвое.</p>
+      <div class="scheme">${S3_LABELS.map((l,i)=>`${i?'<i>→</i>':''}<span>${l}</span>`).join('')}</div>
+      <div class="slots">${slotHtml}</div>
+      <div class="btn-row">
+        <button class="btn small ghost" id="resetBtn">Сбросить</button>
+        <button class="btn small" id="checkBtn">Проверить цепочку</button>
+      </div>
+      ${fragBtns}
+      <div class="feedback ${fbState.cls}" id="fb">${fbState.html}</div>
+      <div id="storyBox" ${checked?'':'hidden'}>
+        <div class="subhead">Собранная схема каскада тетрады Фалло</div>
+        <p id="storyText" style="font-size:15.5px;line-height:1.7">${checked?esc(fullText()):''}</p>
+        <div class="btn-row"><button class="btn" id="finBtn">Завершить станцию</button></div>
+      </div>`);
+    bindHint(idx);
+    app.querySelectorAll('[data-f]').forEach(b=>b.addEventListener('click',()=>{
+      const free=slots.indexOf(null);if(free===-1){toast('Все 5 позиций заняты — кликните по слоту, чтобы освободить его');return}
+      slots[free]=b.dataset.f;draw();
+    }));
+    app.querySelectorAll('[data-slot]').forEach(s=>s.addEventListener('click',()=>{
+      const i=+s.dataset.slot;if(slots[i]){slots[i]=null;draw()}
+    }));
+    $('#resetBtn').addEventListener('click',()=>{slots=[null,null,null,null,null];draw()});
+    $('#checkBtn').addEventListener('click',()=>{
+      if(slots.some(x=>!x)){toast('Заполните все пять звеньев патогенеза');return}
+      const sc=score();
+      if(sc>bestScore)bestScore=sc;
+      checked=true;
+      fbState={
+        cls:'show '+(sc>=12?'ok':sc>0?'info':'bad'),
+        html:sc>=12
+          ?`<b>${sc} из 15 баллов.</b> Каскад от анатомии порока до одышечно-цианотического приступа выстроен верно.`
+          :`<b>${sc} из 15 баллов</b> (лучший результат: ${bestScore}/15). Переставьте звенья — при завершении засчитаем ваш лучший балл.`
+      };
+      draw();
+    });
+    const fin=$('#finBtn');
+    if(fin)fin.addEventListener('click',()=>{
+      const curSc=slots.every(Boolean)?score():0;
+      const finalSc=Math.max(bestScore,curSc);
+      const b=speedBonus(idx,(Date.now()-t0)/1000);
+      completeStation(idx,finalSc);
+      track('quest_station',{station:3,score:G.scores[idx]});
+      showInterim(idx,`Итог станции: <b>${G.scores[idx]} из 15</b> баллов.${b?` Бонус за скорость: <b>+${b}</b>.`:''} Одышечно-цианотический приступ — не осложнение, а прямое следствие анатомии: спазм выводного отдела усиливает право-левый сброс, поэтому помогают коленно-локтевое положение и бета-адреноблокатор.`,'К станции 4 →');
+    });
+  }
+  draw();
+}
+
+/* ================= Станция 4: Ферротерапия ================= */
+function renderS4(){
+  const idx=3;G.stationIdx=idx;save();
+  const t0=Date.now();
+  let chosen=[];
+  let ctrl=null;
+  const stepsShuffled=shuffle(S4_STEPS);
+
+  function draw(){
+    const steps=stepsShuffled.map(s=>`<button class="pick ${chosen.includes(s.id)?'sel':''}" data-s="${s.id}" ${ctrl?'disabled':''}>${esc(s.t)}</button>`).join('');
+    const ctrlBtns=S4_CONTROLS.map(r=>{
+      let cls='';
+      if(ctrl){
+        if(r.ok)cls='correct';
+        else if(r.id===ctrl)cls='wrong';
+      }
+      return `<button class="opt ${cls}" data-r="${r.id}" ${ctrl?'disabled':''}><span class="k">✓</span><span>${esc(r.t)}</span></button>`;
+    }).join('');
+    app.innerHTML=stationShell(idx,`
+      <div class="case-box">
+        <b>Пациент:</b> Новорождённый 3 суток с транспозицией магистральных артерий: SpO2 72% на фоне ингаляции кислорода, лактат 5,2 ммоль/л, по ЭхоКГ артериальный проток 1,5 мм с признаками сужения, межпредсердное сообщение рестриктивно.
+      </div>
+      <p class="lead">Соберите доказательную тактику ведения новорождённого с транспозицией по КР: выберите <b>ровно 3 верных шага</b> из 8 и <b>1 алгоритм при неэффективности стабилизации</b>. В банке есть частые клинические ошибки.</p>
+      <div class="subhead">Шаги стабилизации — выбрано ${chosen.length} из 3</div>
+      <div class="pick-grid">${steps}</div>
+      <div id="rwBox" ${chosen.length===3?'':'hidden'}>
+        <div class="subhead">Тактика при неэффективности стабилизации (+6 баллов)</div>
+        ${ctrlBtns}
+      </div>
+      <div class="feedback" id="fb"></div>
+      <div id="simBox" class="sim">
+        <b>📊 Клиническое моделирование:</b> <span id="simTxt"></span>
+      </div>
+      <div class="btn-row"><button class="btn" id="finBtn" hidden>Завершить станцию</button></div>`);
+    bindHint(idx);
+    if(!ctrl){
+      app.querySelectorAll('[data-s]').forEach(b=>b.addEventListener('click',()=>{
+        const id=b.dataset.s;
+        if(chosen.includes(id))chosen=chosen.filter(x=>x!==id);
+        else{
+          if(chosen.length>=3){toast('Выберите ровно 3 шага — снимите лишний кликом');return}
+          chosen.push(id);
+        }
+        draw();
+      }));
+    }
+    if(chosen.length===3&&!ctrl){
+      app.querySelectorAll('[data-r]').forEach(b=>b.addEventListener('click',()=>{
+        ctrl=b.dataset.r;
+        draw();
+      }));
+    }
+    if(ctrl){
+      const okSteps=chosen.filter(id=>S4_STEPS.find(s=>s.id===id).ok).length;
+      const rwOk=S4_CONTROLS.find(r=>r.id===ctrl).ok;
+      const total=okSteps*3+(rwOk?6:0);
+      const pct=Math.round(35+okSteps*17+(rwOk?14:0));
+      const fb=$('#fb');fb.className='feedback show '+(total>=12?'ok':total>=6?'info':'bad');fb.style.display='block';
+      fb.innerHTML=`<b>Схема собрана: ${total} из 15 баллов.</b> Верных шагов: ${okSteps} из 3; тактика при неэффективности стабилизации — ${rwOk?'доказательная (экстренная атриосептостомия и операция артериального переключения, при упущенном времени — двухэтапный подход)':'ошибочная (наблюдение до года вместо хирургической коррекции)'}.`;
+      $('#simBox').classList.add('show');
+      $('#simTxt').textContent=`При непрерывной инфузии алпростадила и своевременно выполненной атриосептостомии сатурация выше 75–80% удерживается примерно у ${pct}% новорождённых: анатомическая коррекция выполняется в раннем возрасте, а при отсутствии остаточных изменений большинство детей возвращаются к обычной жизни под наблюдением кардиолога.`;
+      $('#finBtn').hidden=false;
+      $('#finBtn').addEventListener('click',()=>{
+        const b=speedBonus(idx,(Date.now()-t0)/1000);
+        completeStation(idx,total,'tactics',{steps:chosen,ctrl});
+        track('quest_station',{station:4,score:total});
+        showInterim(idx,`Итог станции: <b>${total} из 15</b> баллов.${b?` Бонус за скорость: <b>+${b}</b>.`:''} Алпростадил, оценка межпредсердного сообщения и сроки артериального переключения — три опоры неотложной помощи при транспозиции; один кислород гипоксемию при этом пороке не устраняет.`,'К станции 5 →');
+      });
+    }
+  }
+  draw();
+}
+
+/* ================= Станция 5: Дежурство: четыре вызова ================= */
+function renderS5(){
+  const idx=4;G.stationIdx=idx;save();
+  const t0=Date.now();
+  let round=0,score=0,finished=false,usedSec=0;
+  const log=[];
+  const roundResults=[];
+  const roundTitles=['ГЗФАП у недоношенного','Критическая коарктация аорты','Одышечно-цианотический приступ','Вторичный ДМПП у девочки 6 лет'];
+  const disabledOpts=S5_ROUNDS.map(()=>({}));
+  let loggedRound=-1;
+  let lastFb={cls:'',html:''};
+
+  function ensureRoundLogged(){
+    if(round<S5_ROUNDS.length&&loggedRound!==round){
+      const r=S5_ROUNDS[round];
+      log.push({who:'stu',tag:r.who,text:r.stu});
+      loggedRound=round;
+    }
+  }
+
+  function draw(){
+    if(!finished)ensureRoundLogged();
+    const chatHtml=log.map(m=>`<div class="msg ${m.who}">${m.tag?`<span class="who-tag">${esc(m.tag)}</span>`:''}${esc(m.text)}</div>`).join('');
+
+    if(finished){
+      const finalScore=Math.min(18,score);
+      const passed=finalScore>=11;
+      const summaryRows=roundResults.map((rr,i)=>
+        `<tr><td>Раунд ${i+1}: ${esc(rr.title)}</td><td>${rr.fails?`тупиков: ${rr.fails}`:'без тупиков'}</td><td><b>${rr.score} / ${rr.max}</b></td></tr>`
+      ).join('');
+      app.innerHTML=stationShell(idx,`
+        <p class="lead">Все 4 клинических раунда завершены. Просмотрите итоговую историю решений и разбор баллов перед переходом к финальной станции.</p>
+        <div class="chat">
+          <div class="chat-head">🚑 Клинический чат · Все ${S5_ROUNDS.length} раунда завершены</div>
+          <div class="chat-body" id="chatBody">${chatHtml}</div>
+        </div>
+        <div class="feedback ${lastFb.cls}" id="fb">${lastFb.html}</div>
+        <div class="brief-box">
+          <div class="eyebrow" style="margin-bottom:6px">Конечный результат станции 5</div>
+          <p><b>Набрано:</b> ${finalScore} из 18 баллов (проходной ориентир — 11) · <span style="color:${passed?'var(--ok)':'var(--bad)'};font-weight:800">${passed?'ориентир выполнен':'ниже ориентира'}</span></p>
+          <table class="res" style="margin:10px 0 4px">
+            <tr><th>Клинический раунд</th><th>Тупики</th><th>Баллы</th></tr>
+            ${summaryRows}
+          </table>
+        </div>
+        <div class="btn-row"><button class="btn" id="finS5Btn">Завершить станцию →</button></div>`);
+      bindHint(idx);
+      const cb=$('#chatBody');cb.scrollTop=cb.scrollHeight;
+      $('#finS5Btn').addEventListener('click',()=>{
+        const b=speedBonus(idx,usedSec);
+        completeStation(idx,finalScore);
+        track('quest_station',{station:5,score:finalScore});
+        const verdict=passed?'Проходной порог взят — вы уверенно различаете дуктус-зависимые и цианотические пороки и вовремя направляете ребёнка к кардиохирургу.':'Ниже проходного ориентира (11/18): повторите схему закрытия ГЗФАП ибупрофеном, признаки критической коарктации, порядок действий при одышечно-цианотическом приступе и показания к закрытию ДМПП.';
+        showInterim(idx,`Итог станции: <b>${finalScore} из 18</b> баллов (ориентир — 11).${b?` Бонус за скорость: <b>+${b}</b>.`:''} ${verdict}`,'К станции 6 →');
+      });
+      return;
+    }
+
+    const r=S5_ROUNDS[round];
+    app.innerHTML=stationShell(idx,`
+      <p class="lead">Симуляция дежурства: 4 клинических раунда (гемодинамически значимый проток у недоношенного, критическая коарктация у новорождённого, одышечно-цианотический приступ при тетраде Фалло, вторичный ДМПП у девочки 6 лет). Опасная ошибка ведёт в тупик и возвращает к выбору.</p>
+      <div class="chat">
+        <div class="chat-head">🚑 Клинический чат · Раунд ${round+1} из ${S5_ROUNDS.length}</div>
+        <div class="chat-body" id="chatBody">${chatHtml}</div>
+      </div>
+      <div id="roundOpts">
+        ${r.opts.map((o,i)=>`<button class="opt" data-o="${i}" ${disabledOpts[round][i]?'disabled style="opacity:.4"':''}><span class="k">${'АБВ'[i]}</span><span>${esc(o.t)}</span></button>`).join('')}
+      </div>
+      <div class="feedback ${lastFb.cls}" id="fb">${lastFb.html}</div>`);
+    bindHint(idx);
+    const cb=$('#chatBody');cb.scrollTop=cb.scrollHeight;
+    app.querySelectorAll('[data-o]').forEach(btn=>{
+      btn.addEventListener('click',()=>{
+        const oi=+btn.dataset.o;
+        const o=r.opts[oi];
+        if(o.fail){
+          disabledOpts[round][oi]=true;
+          log.push({who:'me',text:o.t});
+          log.push({who:'sys',text:o.failMsg});
+          lastFb={cls:'show bad',html:'<b>Опасная ошибка:</b> этот вариант заблокирован — выберите безопасную клиническую тактику.'};
+          draw();return;
+        }
+        const maxR=Math.max(...r.opts.map(x=>x.score));
+        const failCount=Object.keys(disabledOpts[round]).length;
+        log.push({who:'me',text:o.t});
+        score+=o.score;
+        roundResults.push({title:roundTitles[round],score:o.score,max:maxR,fails:failCount});
+        lastFb={
+          cls:'show '+(o.score>=maxR?'ok':'info'),
+          html:o.score>=maxR
+            ?(round+1<S5_ROUNDS.length?'<b>Точная клиническая тактика.</b> Переходим к следующему случаю.':'<b>Точная тактика в финальном раунде.</b> Ниже — конечный результат станции 5.')
+            :(round+1<S5_ROUNDS.length?'<b>Тактика неполная</b> (частичные баллы). Помните дуктус-зависимую гемодинамику, схему ибупрофена и протоколы КР по ВПС.':'<b>Тактика в финальном раунде неполная</b> (частичные баллы). Ниже — конечный результат станции 5.')
+        };
+        round++;
+        if(round>=S5_ROUNDS.length){
+          finished=true;
+          usedSec=(Date.now()-t0)/1000;
+        }
+        draw();
+      });
+    });
+  }
+  draw();
+}
+
+/* ================= Станция 6: Защита плана ведения ================= */
+function renderS6(){
+  const idx=5;G.stationIdx=idx;save();
+  const t0=Date.now();
+  let memoWarned=false;
+  app.innerHTML=stationShell(idx,`
+    <p class="lead">Финальный этап: оформите и защитите план ведения по клиническим рекомендациям по ВПС (ДМЖП, врождённые стенозы устья аорты, стеноз клапана лёгочной артерии). Четыре поля. Памятка семье проверяется автоматически: понятный текст с глаголом действия, не длиннее 25 слов. И терапия (п. 3), и план контроля (п. 4) должны соответствовать выбранному кейсу!</p>
+    <div class="field">
+      <label for="fCase">1. Клинический случай</label>
+      <select id="fCase">${S6_CASES.map(c=>`<option value="${c.id}">${esc(c.t)}</option>`).join('')}</select>
+      <div class="note">Все три кейса рабочие — выберите схему терапии (п. 3) и план контроля (п. 4) строго под выбранный сценарий.</div>
+    </div>
+    <div class="field">
+      <label for="fMemo">2. Памятка пациенту / родителю (1–2 предложения)</label>
+      <textarea id="fMemo" rows="2" maxlength="320" placeholder="Например: Следите за цветом губ, поите и кормите по аппетиту, не пропускайте приём препаратов и приходите на ЭхоКГ по графику."></textarea>
+      <div class="note" id="memoNote">Слов: <b id="wc">0</b> / 25 · нужен глагол действия</div>
+    </div>
+    <div class="field">
+      <label for="fTx">3. Оптимальный выбор терапии</label>
+      <select id="fTx">${S6_TXS.map(d=>`<option value="${d.id}">${esc(d.t)}</option>`).join('')}</select>
+    </div>
+    <div class="field">
+      <label for="fCtrl">4. Контроль эффективности, профилактика и вакцинация</label>
+      <select id="fCtrl">${S6_CTRL.map(k=>`<option value="${k.id}">${esc(k.t)}</option>`).join('')}</select>
+    </div>
+    <div class="feedback" id="fb"></div>
+    <div class="btn-row"><button class="btn terra" id="pitchBtn">Защитить план ведения</button></div>`);
+  bindHint(idx);
+  const memo=$('#fMemo'),wc=$('#wc');
+  memo.addEventListener('input',()=>{wc.textContent=memo.value.trim().split(/\s+/).filter(Boolean).length});
+  $('#pitchBtn').addEventListener('click',()=>{
+    const text=memo.value.trim();
+    const words=text.split(/\s+/).filter(Boolean).length;
+    const verb=hasVerb(text);
+    const fb=$('#fb');
+    if(!text||words>25||!verb){
+      if(!memoWarned){
+        memoWarned=true;
+        fb.className='feedback show bad';fb.style.display='block';
+        fb.innerHTML=`<b>Памятка не пройдёт проверку</b> (${!text?'пусто':words>25?'больше 25 слов':'нет глагола действия'}). Первая правка бесплатна — поправьте и защищайте снова.`;
+        $('#memoNote').innerHTML='<span class="err">Проверьте: 1–2 предложения, ≤ 25 слов, есть глагол действия.</span>';
+        return;
+      }
+    }
+    const memoOk=Boolean(text&&words<=25&&verb);
+    const cObj=S6_CASES.find(c=>c.id===$('#fCase').value);
+    const tObj=S6_TXS.find(d=>d.id===$('#fTx').value);
+    const kObj=S6_CTRL.find(k=>k.id===$('#fCtrl').value);
+    const needTxObj=S6_TXS.find(d=>d.id===cObj.needTx);
+    const needCtrlObj=S6_CTRL.find(k=>k.id===cObj.needCtrl);
+    const caseScore=3;
+    const memoScore=memoOk?6:0;
+    const txOk=(tObj.id===cObj.needTx);
+    const txScore=txOk?3:0;
+    const ctrlOk=(kObj.id===cObj.needCtrl);
+    const ctrlScore=ctrlOk?3:0;
+    const total=caseScore+memoScore+txScore+ctrlScore;
+    const b=speedBonus(idx,(Date.now()-t0)/1000);
+    completeStation(idx,total,'brief',{caseText:cObj.t,memo:text||'—',tx:tObj.t,ctrl:kObj.t});
+    track('quest_station',{station:6,score:total});
+    showInterim(idx,`План ведения защищён: <b>${total} из 15</b> баллов.${b?` Бонус за скорость: <b>+${b}</b>.`:''}
+      ${!memoOk?'<br>⚠️ Памятка не прошла автопроверку (нужен глагол действия и объём ≤ 25 слов).':''}
+      ${!txOk?`<br>⚠️ Терапия не соответствует выбранному кейсу: оптимально — <b>${esc(needTxObj.t)}</b>.`:''}
+      ${!ctrlOk?`<br>⚠️ Контроль и профилактика не соответствуют выбранному кейсу: оптимально — <b>${esc(needCtrlObj.t)}</b>.`:''}`,'К финальному экрану →');
+  });
+}
+
+/* ================= Финал ================= */
+function finishGame(byTimer){
+  if(!G||G.done)return;
+  G.done=true;G.screen='final';save();stopTick();
+  $('#reminder').classList.remove('show');
+  const total=totalScore();
+  let verdict,badge,advices=[];
+  if(total>=70){verdict='Допуск к ведению детей с врождёнными пороками сердца подтверждён';badge='🏅 Мастер неонатальной кардиологии'}
+  else if(total>=40){verdict='Условно: доработать слабые разделы';badge=null}
+  else{verdict='Рестарт: повторите клинические рекомендации по ВПС';badge=null}
+
+  const tips={
+    1:'повторите частоту и коды пороков (ДМЖП Q21.0 — 20–32% ВПС, ДМПП Q21.1 — 7,1–8,7%, ОАП Q25.0, коарктация Q25.1 — 6–7%, тетрада Фалло Q21.3, ТМА Q20.3, клапанный стеноз аорты Q23.0) и градиенты, по которым оценивают стенозы (КР по ВПС, разд. 1.3–1.5)',
+    2:'разберите отличие транспозиции от тетрады Фалло по времени появления цианоза, реакции на кислород и данным ЭхоКГ, а также объём неотложной помощи при ТМА (КР «Транспозиция магистральных артерий», разд. 1.6, 3.1)',
+    3:'повторите каскад тетрады Фалло: анатомия → право-левый сброс → гипоксемия → полицитемия → одышечно-цианотический приступ (КР «Тетрада Фалло», разд. 1.1–1.6)',
+    4:'сверьте тактику при транспозиции: алпростадил 0,01–0,1 мкг/кг/мин, атриосептостомия по Рашкинду при рестриктивном сообщении, операция артериального переключения и двухэтапное лечение при упущенном времени (КР «ТМА», разд. 3.1–3.2)',
+    5:'отработайте ибупрофен при ГЗФАП (10 мг/кг, далее по 5 мг/кг через 24 ч, три введения, 2–6-е сутки жизни), признаки критической коарктации аорты, купирование одышечно-цианотического приступа и показания к закрытию ДМПП (КР «ОАП», «Коарктация аорты», «Тетрада Фалло», «ДМПП», разд. 3)',
+    6:'сверьте показания к коррекции: ДМЖП при сердечной недостаточности и индексе ЛСС менее 6 единиц Вуда/м², стеноз аорты при градиенте более 64 мм рт. ст., стеноз лёгочной артерии при градиенте 50 мм рт. ст. и более, а также правила наблюдения и профилактики эндокардита (КР по ВПС, разд. 5, 8)'
+  };
+  for(let i=1;i<=6;i++){
+    const sc=G.scores[i-1]||0,mx=STATIONS[i].max;
+    if(sc<mx*0.6){
+      advices.push(`<b>${STATIONS[i].icon} ${STATIONS[i].name}</b> (${sc}/${mx}): ${tips[i]}.`);
+    }
+  }
+  const brief=G.data.brief||{caseText:'—',memo:'—',tx:'—',ctrl:'—'};
+  const usedSec=TOTAL_TIME-Math.max(0,G.remaining);
+
+  let lb=[];try{lb=JSON.parse(localStorage.getItem(SAVE_KEY+'_lb')||'[]')}catch(e){}
+  const entry={name:G.name,score:total,time:usedSec,date:new Date().toISOString().slice(0,10)};
+  lb.push(entry);lb.sort((a,b)=>b.score-a.score||a.time-b.time);lb=lb.slice(0,10);
+  try{localStorage.setItem(SAVE_KEY+'_lb',JSON.stringify(lb))}catch(e){}
+  track('quest_finish',{score:total,verdict});
+
+  const rows=[1,2,3,4,5,6].map(i=>
+    `<tr><td>${STATIONS[i].icon} ${STATIONS[i].name}</td><td>${STATIONS[i].skill}</td><td>${G.scores[i-1]||0} / ${STATIONS[i].max}</td></tr>`
+  ).join('');
+
+  app.innerHTML=`<div class="card">
+    <div class="eyebrow">Финальный экран${byTimer?' · время вышло':''}</div>
+    <h1 style="font-size:clamp(24px,5vw,34px)">${byTimer?'⏱ Время вышло — вердикт по накопленным баллам':'📋 Вердикт зачётной комиссии'}</h1>
+    <div style="display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin:8px 0">
+      <div class="total-big">${total}</div>
+      <div style="color:var(--ink-2);font-weight:700">из 100 баллов · ${fmtTime(usedSec)}</div>
+    </div>
+    <div class="verdict" style="color:${total>=70?'var(--ok)':total>=40?'var(--terra)':'var(--bad)'}">${verdict}</div>
+    ${badge?`<div class="badge">${badge}</div>`:''}
+    <div class="brief-box">
+      <div class="eyebrow" style="margin-bottom:6px">Ваш план ведения</div>
+      <p><b>Кейс:</b> ${esc(brief.caseText)}</p>
+      <p><b>Памятка семье:</b> ${esc(brief.memo)}</p>
+      <p><b>Выбор терапии:</b> ${esc(brief.tx)}</p>
+      <p><b>Контроль и профилактика:</b> ${esc(brief.ctrl)}</p>
+    </div>
+    <table class="res">
+      <tr><th>Станция</th><th>Навык</th><th>Баллы</th></tr>
+      ${rows}
+      <tr><td>⚡ Бонусы и подсказки</td><td>Скорость / подсказки</td><td>+${G.bonus} / −${G.penalty}</td></tr>
+    </table>
+    ${advices.length?`<div class="subhead">Персональные рекомендации</div>${advices.map(a=>`<div class="advice">${a}</div>`).join('')}`:'<div class="feedback ok show" style="display:block"><b>Сильная клиническая подготовка:</b> слабых разделов не выявлено — вы уверенно ориентируетесь в клинических рекомендациях по врождённым порокам сердца.</div>'}
+    <div class="btn-row">
+      <button class="btn" id="copyBtn">📄 Скопировать результат</button>
+      <button class="btn ghost" id="lbBtn">🏆 Лидерборд</button>
+      <button class="btn ghost" id="againBtn">🔁 Играть снова</button>
+    </div>
+  </div>`;
+  updateHud();
+  $('#copyBtn').addEventListener('click',()=>{
+    const weak=advices.length?`слабые разделы: ${advices.length}`:'без слабых разделов';
+    const line=`${G.name} — ${total}/100 — «${verdict}» — ${fmtTime(usedSec)} — ${weak}`;
+    const done=()=>toast('Результат скопирован — передайте строку преподавателю');
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(line).then(done).catch(()=>{fallbackCopy(line);done()})}
+    else{fallbackCopy(line);done()}
+  });
+  function fallbackCopy(t){
+    const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();
+    try{document.execCommand('copy')}catch(e){}
+    ta.remove();
+  }
+  $('#lbBtn').addEventListener('click',showLeaderboard);
+  $('#againBtn').addEventListener('click',()=>{clearSave();renderStart()});
+}
+
+function showLeaderboard(){
+  let lb=[];try{lb=JSON.parse(localStorage.getItem(SAVE_KEY+'_lb')||'[]')}catch(e){}
+  const cur=G&&G.done?{name:G.name,score:totalScore()}:null;
+  $('#modalBody').innerHTML=`<h2 style="margin-bottom:8px">🏆 Локальный лидерборд</h2>
+    <p style="color:var(--ink-2);font-size:14px;margin-bottom:12px">Топ-10 в этом браузере. Для общей ведомости преподавателя используйте кнопку «Скопировать результат».</p>
+    ${lb.length?lb.map((e,i)=>`<div class="lb-row ${cur&&e.name===cur.name&&e.score===cur.score&&i===lb.findIndex(x=>x.name===cur.name&&x.score===cur.score)?'you':''}">
+      <span>${i+1}. ${esc(e.name)}</span><span><b>${e.score}</b> · ${fmtTime(e.time)}</span></div>`).join('')
+      :'<p>Пока пусто — станьте первым.</p>'}
+    <div class="btn-row"><button class="btn small ghost" id="closeModal">Закрыть</button></div>`;
+  $('#modal').classList.add('open');
+  $('#closeModal').addEventListener('click',()=>$('#modal').classList.remove('open'));
+}
+$('#modal').addEventListener('click',e=>{if(e.target.id==='modal')$('#modal').classList.remove('open')});
+
+/* ================= Маршрутизатор ================= */
+function renderStation(i){
+  G.screen='s'+i;updateHud();
+  [renderS1,renderS2,renderS3,renderS4,renderS5,renderS6][i]();
+}
+renderStart();
+</script>
+</body>
+</html>
